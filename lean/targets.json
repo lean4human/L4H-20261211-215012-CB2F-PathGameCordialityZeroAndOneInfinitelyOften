@@ -24,6 +24,30 @@
           "value": "此问考察奇、偶两类路径阶数各自允许的最小终局边数差，能否在任意大的阶数上通过双方最优博弈达到。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-vertex path has no edges. Both witnesses exclude order zero. As recursion depth equals the count of unused vertices on reachable states, completion takes place at exactly the number of turns needed to label the path.",
+        "correspondence": {
+          "conclusion": "The sets of positive orders with optimized values zero and one are each unbounded. This is the positive proposition asked about by the authors.",
+          "correspondence": "Consecutive indices encode path edges. The state records available vertices and Admirable’s choices. The recursion minimizes on Admirable’s moves and maximizes on Impish’s moves, then the two quantifiers apply the resulting value to arbitrarily large orders.",
+          "definitions": "Admirable starts and labels vertices zero. Impish labels vertices one. The players select unlabelled vertices in turn. Endpoint sums modulo two label edges, and the payoff is the absolute difference of the two terminal edge counts.",
+          "hypotheses": "The order of the finite simple path is positive. Each strict comparison with a natural bound enforces this condition on its witness.",
+          "reviewer": "site-review-7B7Kip3R_3tg8PkOG6gLssNbo-IOES8MrKRzXJ0akyM",
+          "scope": "The statement covers both values in Open Question One of the first arXiv version. Conjecture Three dot Two and the independent balance-game and complexity questions have separate original locations.",
+          "source_statement": "Open Question One in Section Two on page five asks whether the ordinary game cordiality number of paths takes each of zero and one infinitely often."
+        },
+        "dependencies": "The target imports Mathlib and expresses finite sets, cardinalities, natural recursion, and integer absolute difference directly. No prior theorem in the cited paper is a hypothesis of the claim.",
+        "domains": "Bounds are nonnegative integers, path witnesses are strictly positive orders, and edge indices encode each pair of adjacent vertices once.",
+        "evidence": {
+          "audit_sha256": "ff2069d2e2f9e67ef7a917addbf7885221e35d9dbdc7443817287a5b98c48b06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e2f9b651b76bb67a23c8267ed59830a312cd9f6d9922c04a3fd6752c2849615"
+        },
+        "nonvacuity": "Each bound ranges over the full natural numbers. A given finite collection of positive orders can be excluded by choosing a bound at least as large as each one.",
+        "preparer": "site-publication-1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
+        "reviewer": "site-review-7B7Kip3R_3tg8PkOG6gLssNbo-IOES8MrKRzXJ0akyM",
+        "source_sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed",
+        "target_digest": "490678a465e5cfd6448d5ec4523eea558916f3f734b37395364bd850caede209"
+      },
       "source": {
         "authors": [
           "Elliot Krop",
@@ -36,7 +60,7 @@
         "revision": "1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
         "sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "490678a465e5cfd6448d5ec4523eea558916f3f734b37395364bd850caede209"
     }
   }

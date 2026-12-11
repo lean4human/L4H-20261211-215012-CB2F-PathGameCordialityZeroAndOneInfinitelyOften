@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $P_n$ be the finite simple path on $n$ vertices.",
+      "id": "path-domain",
+      "lean_fragment": "let gameCordiality (n : Nat) : Nat :=\n    let edges := Finset.range (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admirable moves first. On each turn the player selects one unlabeled vertex, with Admirable assigning label $0$ and Impish assigning label $1$. They alternate until every vertex is labeled.",
+      "id": "legal-play",
+      "lean_fragment": "let minimax : Nat → Finset Nat → Finset Nat → Bool → Nat :=\n      Nat.rec (motive := fun _ => Finset Nat → Finset Nat → Bool → Nat)\n        (fun _ admirable _ => discrepancy admirable)\n        (fun _ previous unused admirable admirableTurn =>\n          if empty : unused = ∅ then\n            discrepancy admirable\n          else\n            let available := Finset.nonempty_iff_ne_empty.mpr empty\n            if admirableTurn = true then\n              (unused.image (fun v =>\n                previous (unused.erase v) (insert v admirable) false)).min'\n                (Finset.image_nonempty.mpr available)\n            else\n              (unused.image (fun v =>\n                previous (unused.erase v) admirable true)).max'\n                (Finset.image_nonempty.mpr available))\n    minimax n (Finset.range n) ∅ true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge receives the sum of its endpoint labels modulo $2$. If $e_0$ and $e_1$ are the numbers of edges labeled $0$ and $1$, respectively, Admirable minimizes and Impish maximizes the terminal discrepancy $|e_1-e_0|$.",
+      "id": "terminal-discrepancy",
+      "lean_fragment": "let discrepancy (admirable : Finset Nat) : Nat :=\n      let ones := (edges.filter (fun i =>\n        (i ∈ admirable ∧ i + 1 ∉ admirable) ∨\n        (i ∉ admirable ∧ i + 1 ∈ admirable))).card\n      let zeros := edges.card - ones\n      Int.natAbs ((ones : Int) - zeros)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admirable minimizes and Impish maximizes the terminal discrepancy $|e_1-e_0|$. The game cordiality number $c_g(P_n)$ is the value of this discrepancy under optimal play by both players.",
+      "id": "optimal-game-value",
+      "lean_fragment": "if admirableTurn = true then\n              (unused.image (fun v =>\n                previous (unused.erase v) (insert v admirable) false)).min'\n                (Finset.image_nonempty.mpr available)\n            else\n              (unused.image (fun v =>\n                previous (unused.erase v) admirable true)).max'\n                (Finset.image_nonempty.mpr available))\n    minimax n (Finset.range n) ∅ true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do infinitely many positive integers $n$ satisfy $c_g(P_n)=0$, and do infinitely many positive integers $n$ satisfy $c_g(P_n)=1$? Equivalently, for every nonnegative integer $B$, are there positive integers $n_0>B$ and $n_1>B$ such that $c_g(P_{n_0})=0$ and $c_g(P_{n_1})=1$?",
+      "id": "unbounded-zero",
+      "lean_fragment": "(∀ bound : Nat, ∃ n : Nat, bound < n ∧ gameCordiality n = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do infinitely many positive integers $n$ satisfy $c_g(P_n)=0$, and do infinitely many positive integers $n$ satisfy $c_g(P_n)=1$? Equivalently, for every nonnegative integer $B$, are there positive integers $n_0>B$ and $n_1>B$ such that $c_g(P_{n_0})=0$ and $c_g(P_{n_1})=1$?",
+      "id": "unbounded-one",
+      "lean_fragment": "(∀ bound : Nat, ∃ n : Nat, bound < n ∧ gameCordiality n = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
+  "reading": {
+    "en": {
+      "contribution": "The target gives an explicit finite game on consecutive vertex indices and computes its value by backward induction. Its two conclusions ask separately for arbitrarily large paths of value zero and of value one.",
+      "credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal define the ordinary cordiality game in Section One and pose Open Question One in Section Two of their first arXiv version.",
+      "motivation": "The parity of the path’s edge count determines the smallest terminal discrepancy allowed by parity. The question asks whether optimal play reaches that value at arbitrarily large odd orders and at arbitrarily large even orders.",
+      "statement": "Do infinitely many positive integers $n$ satisfy $c_g(P_n)=0$, and do infinitely many positive integers $n$ satisfy $c_g(P_n)=1$? Equivalently, for every nonnegative integer $B$, are there positive integers $n_0>B$ and $n_1>B$ such that $c_g(P_{n_0})=0$ and $c_g(P_{n_1})=1$?",
+      "title": "Does the game cordiality number of paths take each of zero and one infinitely often?"
+    },
+    "zh": {
+      "contribution": "冻结目标以相邻顶点编号描述有限路径，按剩余步数逆推博弈值，并分别要求存在任意大阶数的路径使博弈数恰为零和恰为一。",
+      "credit": "Elliot Krop、Aryan Mittal 和 Michael C. Wigal 在论文首个预印本第一节定义通常的友好标号博弈，在第二节提出开放问题一。",
+      "motivation": "路径边数的奇偶性决定终局差值在奇偶性约束下的最小可能值。原问考察双方采取最优策略时，能否在任意大的奇数阶路径和任意大的偶数阶路径上分别达到该值。",
+      "statement": "是否有无穷多个正整数 $n$ 满足 $c_g(P_n)=0$，同时也有无穷多个正整数 $n$ 满足 $c_g(P_n)=1$？等价地，对每个非负整数 $B$，是否都存在正整数 $n_0>B$ 和 $n_1>B$，使得 $c_g(P_{n_0})=0$ 且 $c_g(P_{n_1})=1$？",
+      "title": "路径的友好标号博弈数能否分别无穷多次取零和一？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215012-CB2F-PathGameCordialityZeroAndOneInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "A one-vertex path has no edges. Both witnesses exclude order zero. As recursion depth equals the count of unused vertices on reachable states, completion takes place at exactly the number of turns needed to label the path.",
+    "correspondence": {
+      "conclusion": "The sets of positive orders with optimized values zero and one are each unbounded. This is the positive proposition asked about by the authors.",
+      "correspondence": "Consecutive indices encode path edges. The state records available vertices and Admirable’s choices. The recursion minimizes on Admirable’s moves and maximizes on Impish’s moves, then the two quantifiers apply the resulting value to arbitrarily large orders.",
+      "definitions": "Admirable starts and labels vertices zero. Impish labels vertices one. The players select unlabelled vertices in turn. Endpoint sums modulo two label edges, and the payoff is the absolute difference of the two terminal edge counts.",
+      "hypotheses": "The order of the finite simple path is positive. Each strict comparison with a natural bound enforces this condition on its witness.",
+      "reviewer": "site-review-7B7Kip3R_3tg8PkOG6gLssNbo-IOES8MrKRzXJ0akyM",
+      "scope": "The statement covers both values in Open Question One of the first arXiv version. Conjecture Three dot Two and the independent balance-game and complexity questions have separate original locations.",
+      "source_statement": "Open Question One in Section Two on page five asks whether the ordinary game cordiality number of paths takes each of zero and one infinitely often."
+    },
+    "dependencies": "The target imports Mathlib and expresses finite sets, cardinalities, natural recursion, and integer absolute difference directly. No prior theorem in the cited paper is a hypothesis of the claim.",
+    "domains": "Bounds are nonnegative integers, path witnesses are strictly positive orders, and edge indices encode each pair of adjacent vertices once.",
+    "nonvacuity": "Each bound ranges over the full natural numbers. A given finite collection of positive orders can be excluded by choosing a bound at least as large as each one.",
+    "preparer": "site-publication-1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
+    "reviewer": "site-review-7B7Kip3R_3tg8PkOG6gLssNbo-IOES8MrKRzXJ0akyM",
+    "source_sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed",
+    "target_digest": "490678a465e5cfd6448d5ec4523eea558916f3f734b37395364bd850caede209"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elliot Krop",
+      "Aryan Mittal",
+      "Michael C. Wigal"
+    ],
+    "locator": "Section Two, page five, Open Question One. The game is defined in Section One, page two.",
+    "path": "README.md",
+    "prior_credit": "The question and the game are due to Elliot Krop, Aryan Mittal, and Michael C. Wigal.",
+    "revision": "1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
+    "sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed"
+  },
+  "source_digest": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed",
+  "sources": {
+    "README.md": {
+      "sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let gameCordiality (n : Nat) : Nat :=\n    let edges := Finset.range (n - 1)\n    let discrepancy (admirable : Finset Nat) : Nat :=\n      let ones := (edges.filter (fun i =>\n        (i ∈ admirable ∧ i + 1 ∉ admirable) ∨\n        (i ∉ admirable ∧ i + 1 ∈ admirable))).card\n      let zeros := edges.card - ones\n      Int.natAbs ((ones : Int) - zeros)\n    let minimax : Nat → Finset Nat → Finset Nat → Bool → Nat :=\n      Nat.rec (motive := fun _ => Finset Nat → Finset Nat → Bool → Nat)\n        (fun _ admirable _ => discrepancy admirable)\n        (fun _ previous unused admirable admirableTurn =>\n          if empty : unused = ∅ then\n            discrepancy admirable\n          else\n            let available := Finset.nonempty_iff_ne_empty.mpr empty\n            if admirableTurn = true then\n              (unused.image (fun v =>\n                previous (unused.erase v) (insert v admirable) false)).min'\n                (Finset.image_nonempty.mpr available)\n            else\n              (unused.image (fun v =>\n                previous (unused.erase v) admirable true)).max'\n                (Finset.image_nonempty.mpr available))\n    minimax n (Finset.range n) ∅ true\n  (∀ bound : Nat, ∃ n : Nat, bound < n ∧ gameCordiality n = 0) ∧\n  (∀ bound : Nat, ∃ n : Nat, bound < n ∧ gameCordiality n = 1)\n",
+    "state": "preparing",
+    "target_digest": "490678a465e5cfd6448d5ec4523eea558916f3f734b37395364bd850caede209"
+  },
+  "target_id": "proposition"
+}

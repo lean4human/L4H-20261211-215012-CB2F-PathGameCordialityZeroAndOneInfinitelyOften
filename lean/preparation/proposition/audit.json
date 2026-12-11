@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single vertex has an empty edge set. The zero-order extension is defined by the code and excluded by both witness bounds.",
+      "clause": "path-domain",
+      "conclusion": "Every consecutive pair of vertices appears exactly once, so the encoded edge set is precisely the path on the stated number of vertices.",
+      "definitions": "The initial unused set contains the natural indices below the order. An edge index below the order minus one connects that index to its successor.",
+      "dependencies": "The range and natural subtraction operations supply these finite index sets without a graph-existence hypothesis.",
+      "hypotheses": "The strict witness bound enforces positivity, and the index sets give a finite simple path for each admissible order.",
+      "nonvacuity": "Every natural bound has positive orders above it. Whether an order above the bound has the requested game value is a separate assertion.",
+      "quantifiers": "Each quantified witness is a natural number strictly above a natural bound, hence a positive path order.",
+      "scope_and_credit": "The authors define the path on a given number of vertices in Section One and list its vertices in path order at the start of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial recursion depth is the number of vertices. It decreases together with the unused cardinality on each reachable move, so terminal evaluation occurs after every vertex is assigned.",
+      "clause": "legal-play",
+      "conclusion": "A turn toggles the flag after a legal selection. At termination the Admirable set is exactly the set of zero labels and its complement consists of the one labels.",
+      "definitions": "The state tracks the unused vertices and Admirable’s selections. Admirable adds the selected vertex to that second set, and Impish leaves it alone.",
+      "dependencies": "The recursion is on a natural depth and uses finite set insertion and erasure. The two branch extrema use the same finite set of legal move choices.",
+      "hypotheses": "The start has every vertex unused, no Admirable selections, and the turn flag true. Each successor erases exactly the selected unused vertex.",
+      "nonvacuity": "A nonempty unused set supplies a legal successor. The proof of its nonemptiness also supplies a nonempty set of candidate scores.",
+      "quantifiers": "At each nonterminal state the successor values range over every unused vertex for the player whose turn it is.",
+      "scope_and_credit": "Section One, page two, gives ordinary Admirable-start play. The paper assigns separate symbols to the variants where Impish starts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one count never exceeds the edge cardinality, so the natural subtraction counts the remaining edges exactly. An empty edge set gives discrepancy zero.",
+      "clause": "terminal-discrepancy",
+      "conclusion": "The one count is the filtered cardinality and the zero count is the complementary cardinality. Integer subtraction followed by natural absolute value gives the stated terminal discrepancy.",
+      "definitions": "An edge has label one exactly when its endpoints have opposite labels, which is the exclusive-or test for membership in Admirable’s set.",
+      "dependencies": "The computation uses the finite edge set, cardinality, and integer absolute difference. It requires no assumptions about a player’s strategy.",
+      "hypotheses": "All vertices have labels at reachable terminal states. Each edge then has exactly one of the two possible labels.",
+      "nonvacuity": "The terminal score is defined for every completion, including positions with either all equal or all different endpoint labels across the available edges.",
+      "quantifiers": "For each terminal play the edge-label predicate is applied once to each edge of the finite path.",
+      "scope_and_credit": "The edge-label convention and absolute discrepancy come from the authors’ Section One definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terminal states are evaluated directly. At a nonterminal state the extrema are defined on a nonempty finite set, and repeated scores can be collapsed without changing either extremum.",
+      "clause": "optimal-game-value",
+      "conclusion": "Backward induction produces the discrepancy under optimal play from the initial Admirable turn, with exactly the minimization and maximization directions in Section One.",
+      "definitions": "On Admirable’s turn the least successor value is taken, and on Impish’s turn the greatest successor value is taken.",
+      "dependencies": "The game value uses the terminal discrepancy and the legal move recursion described in the preceding clauses. No fixed path bound is used as a premise.",
+      "hypotheses": "The game has perfect information, a finite alternating play, and a terminal score determined by its labels. Every nonterminal position has a legal move.",
+      "nonvacuity": "Each extremal successor score is attained by a legal move, and the path order bounds the number of moves needed to reach a terminal state.",
+      "quantifiers": "For each path the recursion considers all legal successors at every turn until the terminal discrepancy is determined.",
+      "scope_and_credit": "The ordinary game value is attributed to Krop, Mittal, and Wigal on page two. The target implements their optimization rule by backward induction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For bound zero a witness must still be positive. Zero discrepancy can occur only with an even edge count, so successful witness orders are odd.",
+      "clause": "unbounded-zero",
+      "conclusion": "Unboundedness of these orders is equivalent to the existence of infinitely many positive orders with game value zero.",
+      "definitions": "The game value refers to the ordinary finite path game from the definition clauses. Zero is an equality for that value.",
+      "dependencies": "This clause uses the finite path game value in the target. The paper’s small-order values and general upper bounds are background evidence.",
+      "hypotheses": "The bound is any nonnegative integer and the witness order is positive by the strict inequality. The paper imposes no congruence hypothesis.",
+      "nonvacuity": "A finite list of successful paths has a natural bound and cannot satisfy this clause. The universal bound tests arbitrarily large orders.",
+      "quantifiers": "For every natural bound there exists a natural order strictly above it whose game value is zero. The witness can depend on the bound.",
+      "scope_and_credit": "This is the zero-value part of Open Question One on page five, posed by Elliot Krop, Aryan Mittal, and Michael C. Wigal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For bound zero the one-vertex path has zero discrepancy, while the two-vertex path has discrepancy one. More generally a value of one requires an odd edge count.",
+      "clause": "unbounded-one",
+      "conclusion": "The natural orders where the value is one must be unbounded, which is equivalent to infinitely many such orders.",
+      "definitions": "The value one is exact equality of the optimized absolute discrepancy on the path, with the same ordinary starting player and game rules.",
+      "dependencies": "The target uses the ordinary game value and strict natural ordering. A ten-vertex path bound supplies only a single finite order.",
+      "hypotheses": "The strict comparison with a natural bound enforces positivity. There is no requirement that every sufficiently large even order work.",
+      "nonvacuity": "For a fixed successful path, choosing the bound equal to its order excludes it as a witness for that bound. The clause requires arbitrarily large successful orders.",
+      "quantifiers": "For every natural bound there exists a natural order strictly above it whose game value is one. This witness is chosen independently of the zero-value witness.",
+      "scope_and_credit": "This is the one-value part of the same original Open Question One by Krop, Mittal, and Wigal. The tree comparison is Conjecture Three dot Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e2f9b651b76bb67a23c8267ed59830a312cd9f6d9922c04a3fd6752c2849615",
+  "repository": "lean4human/L4H-20261211-215012-CB2F-PathGameCordialityZeroAndOneInfinitelyOften",
+  "reviewer_operation": "site-review-7B7Kip3R_3tg8PkOG6gLssNbo-IOES8MrKRzXJ0akyM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on page two defines the ordinary game, and Section Two on page five poses one question about two values occurring infinitely often. The six clauses cover the positive path order and adjacency, legal alternating moves from Admirable’s initial turn, terminal edge discrepancy, optimization in the two stated directions, and both infinitude requirements. For subsets of the positive integers, infinitude is equivalent to having a witness above every natural bound. Two independent witnesses therefore account for the entire question.",
+  "source_digest": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed",
+  "target_id": "proposition"
+}
