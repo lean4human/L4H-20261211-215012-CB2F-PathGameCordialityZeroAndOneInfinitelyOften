@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215012-CB2F-PathGameCordialityZeroAndOneInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do infinitely many positive integers $n$ satisfy $c_g(P_n)=0$, and do infinitely many positive integers $n$ satisfy $c_g(P_n)=1$? Equivalently, for every nonnegative integer $B$, are there positive integers $n_0>B$ and $n_1>B$ such that $c_g(P_{n_0})=0$ and $c_g(P_{n_1})=1$?",
+          "title": "Does the game cordiality number of paths take each of zero and one infinitely often?",
+          "value": "The question asks whether the smallest possible terminal edge discrepancy for each parity of the path order is attained under optimal play at arbitrarily large orders."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $n$ 满足 $c_g(P_n)=0$，同时也有无穷多个正整数 $n$ 满足 $c_g(P_n)=1$？等价地，对每个非负整数 $B$，是否都存在正整数 $n_0>B$ 和 $n_1>B$，使得 $c_g(P_{n_0})=0$ 且 $c_g(P_{n_1})=1$？",
+          "title": "路径的友好标号博弈数能否分别无穷多次取零和一？",
+          "value": "此问考察奇、偶两类路径阶数各自允许的最小终局边数差，能否在任意大的阶数上通过双方最优博弈达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elliot Krop",
+          "Aryan Mittal",
+          "Michael C. Wigal"
+        ],
+        "locator": "Section Two, page five, Open Question One. The game is defined in Section One, page two.",
+        "path": "README.md",
+        "prior_credit": "The question and the game are due to Elliot Krop, Aryan Mittal, and Michael C. Wigal.",
+        "revision": "1b325268fffd94d1dbd0236afd1c34e4d7b1efb7",
+        "sha256": "d9269d04817882e1f2cfbaa638f90065f89d37599272ab66dbff01251a15f3ed"
+      },
+      "state": "preparing",
+      "target_digest": "490678a465e5cfd6448d5ec4523eea558916f3f734b37395364bd850caede209"
+    }
+  }
 }
